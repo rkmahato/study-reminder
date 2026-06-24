@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weekly Study Schedule Reminder - Stay on track with your study plan with real-time alerts and beautiful UI.">
+    <title>Study Reminder | Weekly Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#7C3AED"/>
+                                <stop offset="1" stop-color="#EC4899"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="app-title">Study Reminder</h1>
+                    <p class="app-subtitle">Stay focused. Stay consistent.</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="live-clock" id="liveClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Monday, June 24</div>
+                </div>
+                <button class="notification-btn" id="notifBtn" title="Enable Notifications">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span id="notifStatus">Enable</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Current Activity Hero -->
+        <section class="hero-section" id="heroSection">
+            <div class="hero-card">
+                <div class="hero-badge" id="heroBadge">
+                    <span class="pulse-dot"></span>
+                    <span>NOW</span>
+                </div>
+                <h2 class="hero-activity" id="heroActivity">Loading...</h2>
+                <p class="hero-time" id="heroTime">--:-- - --:--</p>
+                <div class="hero-progress-container">
+                    <div class="hero-progress-bar" id="heroProgress"></div>
+                </div>
+                <p class="hero-remaining" id="heroRemaining">Calculating...</p>
+            </div>
+            <div class="next-card" id="nextCard">
+                <div class="next-label">UP NEXT</div>
+                <h3 class="next-activity" id="nextActivity">--</h3>
+                <p class="next-time" id="nextTime">--:--</p>
+            </div>
+        </section>
+
+        <!-- Day Selector -->
+        <section class="day-selector">
+            <div class="day-tabs" id="dayTabs">
+                <button class="day-tab" data-day="1">Mon</button>
+                <button class="day-tab" data-day="2">Tue</button>
+                <button class="day-tab" data-day="3">Wed</button>
+                <button class="day-tab" data-day="4">Thu</button>
+                <button class="day-tab" data-day="5">Fri</button>
+                <button class="day-tab weekend" data-day="6">Sat</button>
+                <button class="day-tab weekend" data-day="0">Sun</button>
+            </div>
+        </section>
+
+        <!-- Schedule Grid -->
+        <section class="schedule-section">
+            <div class="schedule-grid" id="scheduleGrid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Stats Footer -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value" id="totalHours">13.5</div>
+                <div class="stat-label">Hours / Day</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="totalSessions">8</div>
+                <div class="stat-label">Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-value" id="completedToday">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="remainingToday">8</div>
+                <div class="stat-label">Remaining</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
